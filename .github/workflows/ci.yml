@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  ci:
+    name: Install, Lint, Typecheck, Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # On a PR, scope to packages affected since the PR's base branch. On a
+      # push to main there's no meaningful "base" to diff against, so run the
+      # full pipeline for every package.
+      - name: Set Turborepo filter
+        id: turbo-filter
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "filter=--filter=[origin/${{ github.base_ref }}...HEAD]" >> "$GITHUB_OUTPUT"
+          else
+            echo "filter=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Lint
+        run: pnpm turbo run lint ${{ steps.turbo-filter.outputs.filter }}
+
+      - name: Typecheck
+        run: pnpm turbo run typecheck ${{ steps.turbo-filter.outputs.filter }}
+
+      - name: Test
+        run: pnpm turbo run test ${{ steps.turbo-filter.outputs.filter }}

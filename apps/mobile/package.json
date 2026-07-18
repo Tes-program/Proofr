@@ -1,0 +1,40 @@
+{
+  "name": "@proofr/mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "expo": "~57.0.7",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.0",
+    "@proofr/shared-types": "workspace:*",
+    "@react-native-async-storage/async-storage": "^2.1.0",
+    "@react-navigation/native": "^7.0.13",
+    "@react-navigation/native-stack": "^7.2.0",
+    "react-native-safe-area-context": "^4.14.0",
+    "react-native-screens": "^4.4.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@proofr/config": "workspace:*",
+    "@testing-library/react-native": "^12.9.0",
+    "@types/react": "~19.2.2",
+    "@types/jest": "^29.5.13",
+    "eslint": "^9.18.0",
+    "jest": "^29.7.0",
+    "jest-expo": "~57.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.20.0"
+  },
+  "scripts": {
+    "start": "expo start",
+    "dev": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src --max-warnings=0",
+    "test": "jest"
+  },
+  "private": true
+}

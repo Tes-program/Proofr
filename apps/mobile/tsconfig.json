@@ -1,0 +1,7 @@
+{
+  "extends": ["expo/tsconfig.base", "@proofr/config/base.tsconfig.json"],
+  "compilerOptions": {
+    "strict": true,
+    "types": ["jest"]
+  }
+}
